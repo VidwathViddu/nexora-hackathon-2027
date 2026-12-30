@@ -900,13 +900,18 @@ function App() {
             className="prize-panel"
             {...reveal}
               whileHover={
-                reduce
-                  ? {}
-                  : {
-                      y: -5,
-                      borderColor: 'rgba(255,75,103,.48)'
+              reduce
+                ? {}
+                : {
+                    y: -5,
+                    borderColor: 'rgba(255,75,103,.48)',
+                    transition: {
+                      duration: 0.75,
+                      ease: [0.2, 0.8, 0.2, 1]
                     }
-              }
+                  }
+            }
+              
           >
 
             <div className="prize-orb" />
@@ -991,13 +996,17 @@ function App() {
               className="team-card glass faculty"
               {...reveal}
               whileHover={
-                reduce
-                  ? {}
-                  : {
-                      y: -5,
-                      borderColor: 'rgba(255,75,103,.48)'
+              reduce
+                ? {}
+                : {
+                    y: -5,
+                    borderColor: 'rgba(255,75,103,.48)',
+                    transition: {
+                      duration: 0.75,
+                      ease: [0.2, 0.8, 0.2, 1]
                     }
-              }
+                  }
+            }
             >
 
               <span className="team-label">
@@ -1038,13 +1047,17 @@ function App() {
               className="team-card glass students"
               {...reveal}
               whileHover={
-                reduce
-                  ? {}
-                  : {
-                      y: -5,
-                      borderColor: 'rgba(255,75,103,.48)'
+              reduce
+                ? {}
+                : {
+                    y: -5,
+                    borderColor: 'rgba(255,75,103,.48)',
+                    transition: {
+                      duration: 0.75,
+                      ease: [0.2, 0.8, 0.2, 1]
                     }
-              }
+                  }
+            }
             >
 
               <span className="team-label">
@@ -1187,13 +1200,17 @@ function App() {
             className="register-box"
             {...reveal}
               whileHover={
-                reduce
-                  ? {}
-                  : {
-                      y: -5,
-                      borderColor: 'rgba(255,75,103,.48)'
-                    }
-              }
+            reduce
+              ? {}
+              : {
+                  y: -5,
+                  borderColor: 'rgba(255,75,103,.48)',
+                  transition: {
+                    duration: 0.75,
+                    ease: [0.2, 0.8, 0.2, 1]
+                  }
+                }
+          }
           >
 
             <div className="register-glow" />
