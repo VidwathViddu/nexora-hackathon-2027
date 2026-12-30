@@ -1563,3 +1563,51 @@ html {
     0 15px 45px rgba(255,49,91,.12),
     inset 0 0 25px rgba(255,255,255,.025);
 }
+/* Developer signature */
+.developer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(220, 205, 215, 0.48);
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+.developer-credit strong {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+}
+
+.developer-credit a {
+  color: #e98ba1;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.developer-credit a:hover {
+  color: #ff5278;
+}
+
+@media (max-width: 600px) {
+  .developer-credit {
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 10px;
+  }
+}
+.developer-credit .credit-name {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.developer-credit .credit-name:hover {
+  color: #ff5278;
+}

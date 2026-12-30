@@ -1314,6 +1314,25 @@ function App() {
           </a>
 
         </div>
+        <div className="developer-credit">
+          <span>Crafted with care by</span>
+          <a
+              className="credit-name"
+              href="https://www.linkedin.com/in/sreevidwath/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Vidwath
+          </a>
+          <span className="credit-dot">·</span>
+          <a
+            href="https://vidwath-portfoilo.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View portfolio ↗
+          </a>
+        </div>
 
       </footer>
 
