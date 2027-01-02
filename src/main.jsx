@@ -228,7 +228,7 @@ function App() {
     ],
     [
       'Where do I register?',
-      'Registration is open through the official NEXORA Unstop page. Visit the link to register for Round 1.'
+      'Register through the official NEXORA page on Unstop. Click the Register on Unstop button in the registration section of this website to access the registration page.'
     ],
     [
       'What about eligibility and team size?',
