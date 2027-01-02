@@ -66,7 +66,7 @@ const tracks = [
   },
   {
     n: '05',
-    title: 'VLSI & Semiconductor',
+    title: 'VLSI Design & Semiconductor Technologies',
     desc: 'Semiconductor design, chip architecture, verification and hardware innovation.',
     Icon: Cpu,
     tag: 'NEXT SILICON'
@@ -212,7 +212,7 @@ function App() {
     ],
     [
       'What are the available tracks?',
-      'The five tracks are EdTech, Healthcare, FinTech, IoT, and VLSI & Semiconductor Technology. AI/ML is a cross-cutting technology that can be applied across these domains. It is not a separate competition track.'
+      'The five tracks are EdTech, Healthcare, FinTech, IoT, and VLSI Design & Semiconductor Technologies. AI/ML is a cross-cutting technology that can be applied across these domains. It is not a separate competition track.'
     ],
     [
       'How does the competition work?',
@@ -228,7 +228,7 @@ function App() {
     ],
     [
       'Where do I register?',
-      'Registration will be handled exclusively through the official NEXORA Unstop page. The link will be published here once available.'
+      'Registration is open through the official NEXORA Unstop page. Visit the link to register for Round 1.'
     ],
     [
       'What about eligibility and team size?',
@@ -1324,17 +1324,18 @@ function App() {
               Build the unexpected.
             </p>
 
-            <button
-              className="btn-primary disabled-cta"
-              disabled
-              title="Official Unstop registration link will be added after publication"
+            <a
+              className="btn-primary"
+              href="https://unstop.com/p/nexora-2k27-bvrit-narsapur-1912219"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Registration opening soon
+              Register on Unstop
               <ArrowUpRight size={17} />
-            </button>
+            </a>
 
             <span className="register-note">
-              OFFICIAL REGISTRATION WILL BE HOSTED ON UNSTOP
+              OFFICIAL REGISTRATION · UNSTOP
             </span>
 
           </motion.div>
