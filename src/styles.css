@@ -3163,3 +3163,597 @@ html {
 .developer-credit .credit-name:hover {
   color: #ff5278;
 }
+
+/* NEXORA 2027 — confirmed event dates and responsive timeline */
+.hero-date-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;padding:10px 13px;border:1px solid rgba(255,105,135,.28);border-radius:999px;background:linear-gradient(110deg,rgba(255,64,95,.12),rgba(164,122,255,.07));color:#ffd2dc;font:500 9px 'DM Mono',monospace;letter-spacing:.12em}.hero-date-dot{width:6px;height:6px;border-radius:50%;background:#ff5876;box-shadow:0 0 12px #ff5876}.hero-date-chip i{width:1px;height:13px;background:rgba(255,255,255,.2)}.hero-date-chip small{color:#b9a4ae;font:inherit}
+.round-date-note{display:flex;flex-direction:column;gap:5px;margin-top:15px;padding:11px 13px;border:1px solid rgba(255,120,144,.18);border-radius:10px;background:rgba(255,255,255,.025)}.round-date-note>span{color:#d78b9d;font:8px 'DM Mono',monospace;letter-spacing:.13em}.round-date-note strong{color:#f8e8ed;font:600 13px 'Space Grotesk',sans-serif}.round-date-note small{color:#9f8d97;font:9px/1.6 'DM Mono',monospace}.round-date-featured{border-color:rgba(255,91,122,.28);background:rgba(255,64,95,.055)}
+.event-timeline-wrap{max-width:1120px;margin:105px auto 0}.event-timeline-heading{text-align:center;margin-bottom:38px}.event-timeline-heading .section-kicker{display:block;margin-bottom:12px}.event-timeline-heading h3{margin:0;font:600 clamp(28px,4vw,43px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.045em}.event-timeline-heading h3 em{color:#ff8198;font-style:normal}.event-timeline-heading p{margin:12px 0 0;color:#a998a2;font-size:12px}.event-timeline{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.event-timeline:before{content:'';position:absolute;top:18px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,rgba(255,81,112,.2),rgba(255,119,144,.75),rgba(164,122,255,.35))}.timeline-item{position:relative;min-width:0;padding:0 12px 17px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,rgba(39,21,33,.78),rgba(22,14,23,.8))}.timeline-index{display:block;padding-top:12px;color:#786873;font:8px 'DM Mono',monospace;letter-spacing:.1em}.timeline-dot{position:relative;z-index:1;display:block;width:9px;height:9px;margin:7px 0 15px;border:2px solid #ff8299;border-radius:50%;background:#24131e;box-shadow:0 0 12px rgba(255,82,115,.45)}.timeline-date{color:#ff91a5;font:9px 'DM Mono',monospace;letter-spacing:.08em}.timeline-content h4{min-height:38px;margin:9px 0 6px;color:#f3e6eb;font:600 13px/1.35 'Space Grotesk',sans-serif}.timeline-content p{margin:0;color:#9f8d97;font-size:10px;line-height:1.65}
+@media(max-width:900px){.event-timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.event-timeline:before{display:none}}
+@media(max-width:600px){.hero-date-chip{margin-top:14px;gap:8px;font-size:8px}.round-date-note{margin-top:12px}.event-timeline-wrap{margin-top:72px}.event-timeline{grid-template-columns:1fr;gap:10px}.timeline-item{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:12px 14px}.timeline-index{grid-column:1;grid-row:1/span 2;padding-top:2px}.timeline-dot{display:none}.timeline-content{grid-column:2}.timeline-content h4{min-height:0;margin:5px 0}}
+
+
+/* NEXORA timeline — interactive convergence nodes */
+.timeline-item {
+  transition: border-color .35s ease, box-shadow .35s ease, background .35s ease;
+}
+.timeline-item-active {
+  border-color: rgba(255, 105, 139, .42);
+  background: linear-gradient(145deg, rgba(53, 23, 40, .9), rgba(25, 14, 27, .92));
+  box-shadow: 0 10px 32px rgba(255, 49, 91, .09), inset 0 0 24px rgba(255, 92, 128, .035);
+}
+.timeline-node {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 9px -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.timeline-node::before,
+.timeline-node::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(255, 126, 153, .72);
+  border-radius: 50%;
+  opacity: .8;
+  transition: transform .35s ease, opacity .35s ease, border-color .35s ease;
+}
+.timeline-node::before { transform: scale(.72) rotate(0deg); }
+.timeline-node::after {
+  inset: 3px -1px;
+  border-color: rgba(186, 132, 255, .65);
+  transform: scale(.78) rotate(58deg);
+}
+.timeline-node-core {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff8299;
+  box-shadow: 0 0 9px 2px rgba(255, 82, 115, .55);
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.timeline-item-active .timeline-node::before {
+  transform: scale(1) rotate(42deg);
+  opacity: 1;
+  border-color: #ff9bad;
+}
+.timeline-item-active .timeline-node::after {
+  transform: scale(1.08) rotate(118deg);
+  opacity: 1;
+  border-color: #c49aff;
+}
+.timeline-item-active .timeline-node-core {
+  transform: scale(1.35);
+  background: #fff0f4;
+  box-shadow: 0 0 13px 4px rgba(255, 82, 115, .7);
+}
+.timeline-node:focus-visible { outline: 2px solid #ff9bad; outline-offset: 4px; }
+.timeline-item-active .timeline-index { color: #ff91a5; }
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-item-active .timeline-node::before { animation: timeline-orbit 5s linear infinite; }
+  .timeline-item-active .timeline-node::after { animation: timeline-orbit-reverse 7s linear infinite; }
+}
+@keyframes timeline-orbit { to { transform: scale(1) rotate(402deg); } }
+@keyframes timeline-orbit-reverse { to { transform: scale(1.08) rotate(-242deg); } }
+@media(max-width:600px) {
+  .timeline-item { grid-template-columns: 28px 30px 1fr; }
+  .timeline-index { grid-column: 1; grid-row: 1; }
+  .timeline-node { grid-column: 2; grid-row: 1 / span 2; margin: 0 0 0 -2px; align-self: start; }
+  .timeline-content { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .timeline-item, .timeline-node, .timeline-node::before, .timeline-node::after, .timeline-node-core { transition: none !important; animation: none !important; }
+}
+
+
+/* Timeline cards — restore the same subtle lift/glow interaction as other cards.
+   A card is highlighted only after its orbital node is selected. */
+.event-timeline .timeline-item {
+  transform: translateY(0);
+  transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    border-color .4s ease,
+    box-shadow .4s ease,
+    background .35s ease;
+}
+
+.event-timeline .timeline-item:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 75, 103, .48);
+  box-shadow:
+    0 15px 45px rgba(255, 49, 91, .12),
+    inset 0 0 25px rgba(255, 255, 255, .025);
+}
+
+.event-timeline .timeline-item-active {
+  border-color: rgba(255, 105, 139, .42);
+  background: linear-gradient(145deg, rgba(53, 23, 40, .9), rgba(25, 14, 27, .92));
+  box-shadow:
+    0 10px 32px rgba(255, 49, 91, .09),
+    inset 0 0 24px rgba(255, 92, 128, .035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-timeline .timeline-item {
+    transition: none !important;
+  }
+  .event-timeline .timeline-item:hover {
+    transform: none;
+  }
+}
+
+/* A gentle hover cue, without overriding the selected/unselected orbital state. */
+.timeline-node:hover { filter: brightness(1.18); }
+
+
+/* NEXORA — make the round date callouts easier to notice */
+.round-date-note {
+  gap: 7px;
+  margin-top: 17px;
+  padding: 15px 16px 14px 18px;
+  border: 1px solid rgba(255, 126, 153, .34);
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 77, 116, .12), transparent 58%),
+    linear-gradient(115deg, rgba(255, 64, 95, .09), rgba(164, 122, 255, .045));
+  box-shadow:
+    inset 3px 0 0 rgba(255, 111, 143, .72),
+    0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.round-date-note > span {
+  color: #ff9caf;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.round-date-note strong {
+  color: #fff0f3;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-shadow: 0 0 18px rgba(255, 112, 145, .12);
+}
+
+.round-date-note small {
+  color: #c6aeb8;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  line-height: 1.65;
+  letter-spacing: .01em;
+}
+
+.round-date-featured {
+  border-color: rgba(255, 104, 137, .4);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 77, 116, .16), transparent 60%),
+    linear-gradient(115deg, rgba(255, 64, 95, .12), rgba(164, 122, 255, .055));
+}
+
+@media (max-width: 600px) {
+  .round-date-note {
+    gap: 6px;
+    margin-top: 14px;
+    padding: 13px 14px 13px 16px;
+  }
+
+  .round-date-note strong {
+    font-size: 15px;
+  }
+
+  .round-date-note small {
+    font-size: 10px;
+  }
+}
+
+
+/* Hero calendar CTA — a distinct third action, matched to NEXORA styling */
+.btn-calendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 17px;
+  border: 1px solid rgba(255, 119, 151, .32);
+  border-radius: 11px;
+  color: #ffd5df;
+  background:
+    linear-gradient(115deg, rgba(255, 69, 105, .13), rgba(164, 122, 255, .08)),
+    rgba(255, 255, 255, .025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    transform .28s ease,
+    border-color .28s ease,
+    background .28s ease,
+    box-shadow .28s ease;
+}
+
+.btn-calendar svg:first-child {
+  color: #ff91a8;
+}
+
+.btn-calendar svg:last-child {
+  opacity: .72;
+  transition: transform .28s ease;
+}
+
+.btn-calendar:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 119, 151, .62);
+  background:
+    linear-gradient(115deg, rgba(255, 69, 105, .2), rgba(164, 122, 255, .12)),
+    rgba(255, 255, 255, .035);
+  box-shadow:
+    0 10px 28px rgba(255, 49, 91, .12),
+    inset 0 0 18px rgba(255, 255, 255, .025);
+}
+
+.btn-calendar:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+
+.btn-calendar:focus-visible {
+  outline: 2px solid #ff91a8;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .btn-calendar {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-calendar,
+  .btn-calendar svg:last-child {
+    transition: none;
+  }
+
+  .btn-calendar:hover {
+    transform: none;
+  }
+}
+
+
+/* Responsive navigation — switch to the compact menu before desktop links collide */
+@media (min-width: 601px) and (max-width: 900px) {
+  .nav-wrap {
+    padding-left: 3vw;
+    padding-right: 3vw;
+  }
+
+  .nav {
+    gap: 18px;
+    padding-left: 15px;
+    padding-right: 13px;
+  }
+
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    padding: 9px;
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 3vw;
+    right: 3vw;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 15px;
+    background: rgba(27, 16, 26, .97);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(22px);
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .mobile-menu button {
+    padding: 12px 13px;
+    text-align: left;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #e7dbe1;
+    font: 500 12px 'Manrope', sans-serif;
+    cursor: pointer;
+  }
+
+  .mobile-menu button:hover {
+    color: #ff8da2;
+    background: rgba(255, 255, 255, .035);
+  }
+}
+
+
+/* NEXORA — premium responsive navigation panel */
+.mobile-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid rgba(255, 133, 158, .2);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 66, 105, .13), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(145, 91, 185, .12), transparent 45%),
+    rgba(22, 12, 21, .94);
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, .48),
+    inset 0 1px 0 rgba(255, 255, 255, .045),
+    0 0 35px rgba(255, 49, 91, .06);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  animation: nexora-menu-in .24s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.mobile-menu::before {
+  content: 'EXPLORE NEXORA';
+  grid-column: 1 / -1;
+  padding: 0 3px 7px;
+  color: #d88b9d;
+  font: 600 9px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.mobile-menu button {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 11px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .018));
+  color: #e7dbe1;
+  font: 500 12px 'Manrope', sans-serif;
+  cursor: pointer;
+  transition:
+    color .22s ease,
+    border-color .22s ease,
+    background .22s ease,
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+
+.mobile-menu button:hover {
+  color: #fff0f4;
+  border-color: rgba(255, 112, 145, .38);
+  background: linear-gradient(115deg, rgba(255, 67, 105, .14), rgba(164, 122, 255, .07));
+  box-shadow: 0 7px 20px rgba(255, 49, 91, .08);
+  transform: translateY(-1px);
+}
+
+.mobile-menu button:last-child {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  margin-top: 3px;
+  border-color: rgba(255, 105, 135, .32);
+  background: linear-gradient(105deg, rgba(242, 61, 91, .2), rgba(183, 46, 96, .14));
+  color: #ffb8c7;
+  font-weight: 800;
+}
+
+.mobile-menu button:last-child:hover {
+  border-color: rgba(255, 125, 153, .62);
+  background: linear-gradient(105deg, rgba(242, 61, 91, .3), rgba(183, 46, 96, .22));
+  color: #fff;
+}
+
+@keyframes nexora-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .mobile-menu {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 16px;
+  }
+
+  .mobile-menu::before,
+  .mobile-menu button:last-child {
+    grid-column: 1;
+  }
+
+  .mobile-menu button {
+    min-height: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu {
+    animation: none;
+  }
+
+  .mobile-menu button {
+    transition: none;
+  }
+}
+
+
+/* Stronger backdrop separation for the open navigation panel */
+.mobile-menu {
+  position: relative;
+  z-index: 30;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 66, 105, .09), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(145, 91, 185, .08), transparent 45%),
+    rgba(17, 9, 17, .88);
+  backdrop-filter: blur(32px) saturate(125%);
+  -webkit-backdrop-filter: blur(32px) saturate(125%);
+  isolation: isolate;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mobile-menu {
+    background: rgba(22, 12, 21, .98);
+  }
+}
+
+
+/* Final legibility fix: make the menu surface nearly opaque.
+   Backdrop blur remains as a finishing effect, not the only separation. */
+.mobile-menu {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 66, 105, .07), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(145, 91, 185, .06), transparent 45%),
+    linear-gradient(135deg, rgba(25, 12, 23, .99), rgba(16, 9, 17, .985));
+  backdrop-filter: blur(24px) saturate(115%);
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mobile-menu {
+    background: #170d16;
+  }
+}
+
+
+/* Prevent the compact menu panel from surviving on desktop after resizing */
+@media (min-width: 901px) {
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+
+/* NEXORA footer — contact and queries panel */
+.footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 0 0 26px;
+  padding: 21px 23px;
+  border: 1px solid rgba(255, 112, 145, .18);
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255, 66, 105, .09), transparent 50%),
+    linear-gradient(110deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, .012));
+}
+
+.footer-contact-copy {
+  min-width: 0;
+}
+
+.footer-contact-kicker {
+  color: #d98b9e;
+  font: 600 9px 'DM Mono', monospace;
+  letter-spacing: .18em;
+}
+
+.footer-contact-copy h3 {
+  margin: 7px 0 4px;
+  color: #f5eaf0;
+  font: 600 20px/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -.035em;
+}
+
+.footer-contact-copy p {
+  margin: 0;
+  color: #a995a0;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex: 0 0 auto;
+  padding: 12px 15px;
+  border: 1px solid rgba(255, 112, 145, .28);
+  border-radius: 11px;
+  background: rgba(255, 68, 105, .08);
+  color: #ffe0e8;
+  font: 600 11px 'Manrope', sans-serif;
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease,
+    box-shadow .25s ease;
+}
+
+.footer-contact-link small {
+  display: block;
+  margin-bottom: 5px;
+  color: #d98b9e;
+  font: 600 8px 'DM Mono', monospace;
+  letter-spacing: .13em;
+}
+
+.footer-contact-link svg {
+  color: #ff91a8;
+  flex: 0 0 auto;
+}
+
+.footer-contact-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 125, 153, .58);
+  background: rgba(255, 68, 105, .14);
+  box-shadow: 0 9px 25px rgba(255, 49, 91, .1);
+}
+
+.footer-contact-link:focus-visible {
+  outline: 2px solid #ff91a8;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .footer-contact {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .footer-contact-link {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact-link {
+    transition: none;
+  }
+  .footer-contact-link:hover {
+    transform: none;
+  }
+}

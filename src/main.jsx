@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   motion,
@@ -11,6 +11,7 @@ import {
 import {
   ArrowDownRight,
   ArrowUpRight,
+  CalendarDays,
   Atom,
   Cpu,
   GraduationCap,
@@ -136,7 +137,22 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [activeDomain, setActiveDomain] = useState(null);
+  const [activeTimeline, setActiveTimeline] = useState(null);
   const [cursor, setCursor] = useState({ x: -500, y: -500 })
+
+  // Close the compact navigation when returning to the desktop layout.
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setMenu(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    handleResize();
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const reduce = useReducedMotion();
 
@@ -171,8 +187,10 @@ function App() {
     ['About', 'about'],
     ['Tracks', 'tracks'],
     ['Format', 'format'],
+    ['Timeline', 'timeline'],
     ['Committee', 'team'],
-    ['FAQ', 'faq']
+    ['FAQ', 'faq'],
+    ['Contact', 'contact'],
   ];
 
   const go = (id) => {
@@ -198,7 +216,11 @@ function App() {
     ],
     [
       'How does the competition work?',
-      'The event has two rounds: an online screening round followed by an offline hackathon at BVRIT for shortlisted teams.'
+      'Round 1 is online: submit your idea by January 27, followed by online reviews on January 29–30. Shortlisted teams are announced on February 1. Round 2 is the offline hackathon at BVRIT on February 12–13.'
+    ],
+    [
+      'What are the important dates?',
+      'Idea submission closes on January 27, 2027. Round 1 online reviews take place on January 29–30. Shortlisted teams are announced on February 1, and Round 2 registration closes on February 6. The offline hackathon takes place on February 12–13, 2027.'
     ],
     [
       'Is there a registration fee?',
@@ -365,6 +387,13 @@ function App() {
               at the crossroads of technology.
             </motion.p>
 
+            <div className="hero-date-chip" aria-label="Offline hackathon dates: February 12 to 13, 2027">
+              <span className="hero-date-dot" />
+              <span>12–13 FEBRUARY 2027</span>
+              <i />
+              <small>BVRIT · HYDERABAD</small>
+            </div>
+
             <motion.div
               className="hero-actions"
               initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -394,6 +423,19 @@ function App() {
               >
                 Discover the tracks
                 <ArrowDownRight size={16} />
+              </a>
+
+              <a
+                className="btn-calendar"
+                href="#timeline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('timeline');
+                }}
+              >
+                <CalendarDays size={16} />
+                Event timeline
+                <ArrowUpRight size={15} />
               </a>
 
             </motion.div>
@@ -821,6 +863,12 @@ function App() {
                 and technical approach.
               </p>
 
+              <div className="round-date-note">
+                <span>IDEA SUBMISSION DEADLINE</span>
+                <strong>27 JANUARY 2027</strong>
+                <small>Online reviews · 29–30 January</small>
+              </div>
+
               <div className="round-fee round-fee-free">
                 <span className="round-fee-label">REGISTRATION FEE</span>
                 <strong>FREE</strong>
@@ -873,6 +921,12 @@ function App() {
                 solutions to the judging panel.
               </p>
 
+              <div className="round-date-note round-date-featured">
+                <span>OFFLINE HACKATHON</span>
+                <strong>12–13 FEBRUARY 2027</strong>
+                <small>Shortlist announced · 1 February · Registration closes · 6 February</small>
+              </div>
+
               <div className="round-fee round-fee-paid">
                 <span className="round-fee-label">REGISTRATION FEE</span>
                 <strong>₹999 <small>/ TEAM</small></strong>
@@ -886,6 +940,46 @@ function App() {
 
             </motion.div>
 
+          </div>
+
+          <div id="timeline" className="event-timeline-wrap">
+            <div className="event-timeline-heading">
+              <span className="section-kicker">MARK YOUR CALENDAR</span>
+              <h3>The road to <em>NEXORA.</em></h3>
+              <p>Five milestones. One converging experience.</p>
+            </div>
+            <div className="event-timeline">
+              {[
+                ['27 JAN', 'Idea submission deadline', 'Submit your idea for Round 1.'],
+                ['29–30 JAN', 'Round 1 online reviews', 'Ideas are reviewed by the organisers.'],
+                ['01 FEB', 'Shortlisted teams announced', 'Selected teams advance to Round 2.'],
+                ['06 FEB', 'Round 2 registration closes', 'Shortlisted teams complete registration.'],
+                ['12–13 FEB', 'Offline hackathon at BVRIT', 'Build, demonstrate and present your solution.']
+              ].map(([date, title, detail], index) => (
+                <div
+                  className={`timeline-item ${activeTimeline === index ? 'timeline-item-active' : ''}`}
+                  key={date}
+                >
+                  <span className="timeline-index">0{index + 1}</span>
+                  <button
+                    type="button"
+                    className="timeline-node"
+                    aria-label={`${activeTimeline === index ? 'Unselect' : 'Select'} milestone ${index + 1}: ${title}`}
+                    aria-pressed={activeTimeline === index}
+                    onClick={() =>
+                      setActiveTimeline(current => current === index ? null : index)
+                    }
+                  >
+                    <span className="timeline-node-core" />
+                  </button>
+                  <div className="timeline-content">
+                    <span className="timeline-date">{date} · 2027</span>
+                    <h4>{title}</h4>
+                    <p>{detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
         </section>
@@ -1308,6 +1402,25 @@ function App() {
 
           </div>
 
+        </div>
+
+        <div className="footer-contact" id="contact">
+          <div className="footer-contact-copy">
+            <span className="footer-contact-kicker">CONTACT &amp; QUERIES</span>
+            <h3>Have a question?</h3>
+            <p>For clarifications about submissions, shortlisting or the event, reach out to our organising team.</p>
+          </div>
+
+          <a
+            className="footer-contact-link"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=nexorabvrit2027@gmail.com&su=NEXORA%202027%20-%20Query"
+          >
+            <span>
+              <small>EMAIL THE ORGANISERS</small>
+              nexorabvrit2027@gmail.com
+            </span>
+            <ArrowUpRight size={17} />
+          </a>
         </div>
 
         <div className="footer-bottom">
